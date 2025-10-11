@@ -92,6 +92,28 @@
 
     <BaseButton class="mt-4" @click="handleSubmitChoose">Gửi</BaseButton>
   </div>
+
+   <div class="max-w-md p-6 mx-auto space-y-5">
+    <h1 class="mb-4 text-2xl font-bold">Ví dụ BaseTextarea</h1>
+
+    <BaseTextarea
+      v-model="form.description"
+      label="Mô tả"
+      placeholder="Nhập nội dung mô tả..."
+      :autoResize="true"
+      :required="true"
+      :error="descError"
+    />
+
+    <BaseTextarea
+      v-model="form.note"
+      label="Ghi chú (readonly)"
+      :readonly="true"
+      :value="'Đây là ghi chú chỉ đọc.'"
+    />
+
+    <BaseButton class="mt-4" @click="handleSubmitDesc">Gửi</BaseButton>
+  </div>
 </template>
 
 <script>
@@ -99,8 +121,9 @@ import BaseModal from '@/components/BaseModal.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import BaseInput from '@/components/BaseInput.vue'
 import BaseSelect from '@/components/BaseSelect.vue'
+import BaseTextarea from '@/components/BaseTextarea.vue'
 export default {
-  components: { BaseModal, BaseButton, BaseInput, BaseSelect },
+  components: { BaseModal, BaseButton, BaseInput, BaseSelect, BaseTextarea },
   data() {
     return {
       showModal: false,
@@ -111,7 +134,9 @@ export default {
         password: '',
         note: '',
         country: '',
-        language: ''
+        language: '',
+        description: '',
+        note: ''
       },
       emailError: '',
       countries: [
@@ -124,7 +149,8 @@ export default {
         { label: 'Tiếng Anh', value: 'en' },
         { label: 'Tiếng Nhật', value: 'jp' }
       ],
-      countryError: ''
+      countryError: '',
+      descError: ''
     }
   },
   methods: {
@@ -163,7 +189,14 @@ export default {
         this.countryError = ''
         alert(`Dữ liệu đã gửi:\n${JSON.stringify(this.form, null, 2)}`)
       }
-    }
+    },
+    handleSubmitDesc() {
+      if (!this.form.description) {
+        this.descError = 'Mô tả không được để trống'
+      } else {
+        this.descError = ''
+        alert(`Dữ liệu đã gửi:\n${JSON.stringify(this.form, null, 2)}`)
+      }
   }
 }
 </script>
