@@ -70,14 +70,37 @@
 
     <BaseButton class="mt-4" @click="handleSubmit">Gửi</BaseButton>
   </div>
+  <div class="max-w-md p-6 mx-auto space-y-5">
+    <h1 class="mb-4 text-2xl font-bold">Ví dụ BaseSelect</h1>
+
+    <BaseSelect
+      v-model="form.country"
+      label="Quốc gia"
+      placeholder="Chọn quốc gia..."
+      :options="countries"
+      :required="true"
+      :error="countryError"
+    />
+
+    <BaseSelect
+      v-model="form.language"
+      label="Ngôn ngữ"
+      :options="languages"
+      :disabled="!form.country"
+      placeholder="Chọn ngôn ngữ..."
+    />
+
+    <BaseButton class="mt-4" @click="handleSubmitChoose">Gửi</BaseButton>
+  </div>
 </template>
 
 <script>
 import BaseModal from '@/components/BaseModal.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import BaseInput from '@/components/BaseInput.vue'
+import BaseSelect from '@/components/BaseSelect.vue'
 export default {
-  components: { BaseModal, BaseButton, BaseInput },
+  components: { BaseModal, BaseButton, BaseInput, BaseSelect },
   data() {
     return {
       showModal: false,
@@ -86,9 +109,22 @@ export default {
         name: '',
         email: '',
         password: '',
-        note: ''
+        note: '',
+        country: '',
+        language: ''
       },
-      emailError: ''
+      emailError: '',
+      countries: [
+        { label: 'Việt Nam', value: 'VN' },
+        { label: 'Hoa Kỳ', value: 'US' },
+        { label: 'Nhật Bản', value: 'JP' }
+      ],
+      languages: [
+        { label: 'Tiếng Việt', value: 'vi' },
+        { label: 'Tiếng Anh', value: 'en' },
+        { label: 'Tiếng Nhật', value: 'jp' }
+      ],
+      countryError: ''
     }
   },
   methods: {
@@ -117,6 +153,14 @@ export default {
         this.emailError = 'Email không hợp lệ'
       } else {
         this.emailError = ''
+        alert(`Dữ liệu đã gửi:\n${JSON.stringify(this.form, null, 2)}`)
+      }
+    },
+    handleSubmitChoose() {
+      if (!this.form.country) {
+        this.countryError = 'Vui lòng chọn quốc gia'
+      } else {
+        this.countryError = ''
         alert(`Dữ liệu đã gửi:\n${JSON.stringify(this.form, null, 2)}`)
       }
     }
