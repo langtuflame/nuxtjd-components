@@ -35,17 +35,60 @@
       </BaseButton>
     </div>
   </div>
+
+  <div class="max-w-md p-6 mx-auto space-y-5">
+    <h1 class="mb-4 text-2xl font-bold">Ví dụ BaseInput</h1>
+
+    <BaseInput
+      v-model="form.name"
+      label="Họ và tên"
+      placeholder="Nhập họ tên..."
+      :required="true"
+    />
+
+    <BaseInput
+      v-model="form.email"
+      label="Email"
+      type="email"
+      placeholder="Nhập email..."
+      :error="emailError"
+    />
+
+    <BaseInput
+      v-model="form.password"
+      label="Mật khẩu"
+      type="password"
+      placeholder="••••••••"
+    />
+
+    <BaseInput
+      v-model="form.note"
+      label="Ghi chú"
+      placeholder="Không bắt buộc"
+      :disabled="true"
+    />
+
+    <BaseButton class="mt-4" @click="handleSubmit">Gửi</BaseButton>
+  </div>
 </template>
 
 <script>
 import BaseModal from '@/components/BaseModal.vue'
 import BaseButton from '@/components/BaseButton.vue'
+import BaseInput from '@/components/BaseInput.vue'
 export default {
-  components: { BaseModal, BaseButton },
+  components: { BaseModal, BaseButton, BaseInput },
   data() {
     return {
       showModal: false,
-      isLoading: false
+      isLoading: false,
+      form: {
+        name: '',
+        email: '',
+        password: '',
+        note: ''
+      },
+      emailError: ''
     }
   },
   methods: {
@@ -68,6 +111,14 @@ export default {
     simulateLoading() {
       this.isLoading = true
       setTimeout(() => (this.isLoading = false), 1500)
+    },
+    handleSubmit() {
+      if (!this.form.email.includes('@')) {
+        this.emailError = 'Email không hợp lệ'
+      } else {
+        this.emailError = ''
+        alert(`Dữ liệu đã gửi:\n${JSON.stringify(this.form, null, 2)}`)
+      }
     }
   }
 }
